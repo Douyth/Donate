@@ -3,118 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: transparent;
-    font-family: 'Sarabun', sans-serif;
-    overflow: hidden;
-    width: 800px;
-    height: 250px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-    padding: 24px;
-  }
-
-  .alert-box {
-    display: none;
-    align-items: center;
-    gap: 20px;
-    background: linear-gradient(135deg, rgba(20,20,30,0.97), rgba(30,30,45,0.97));
-    border: 1.5px solid rgba(0,229,160,0.5);
-    border-radius: 20px;
-    padding: 20px 28px;
-    max-width: 750px;
-    width: 100%;
-    box-shadow: 0 0 40px rgba(0,229,160,0.2), 0 12px 40px rgba(0,0,0,0.6);
-    animation: slideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  }
-
-  .alert-box.show { display: flex; }
-  .alert-box.hide { animation: slideOut 0.4s ease forwards; }
-
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateX(-50px) scale(0.93); }
-    to   { opacity: 1; transform: translateX(0) scale(1); }
-  }
-  @keyframes slideOut {
-    from { opacity: 1; transform: translateX(0) scale(1); }
-    to   { opacity: 0; transform: translateX(-50px) scale(0.93); }
-  }
-
-  .alert-icon {
-    width: 64px; height: 64px;
-    background: rgba(0,229,160,0.15);
-    border: 1.5px solid rgba(0,229,160,0.35);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 30px;
-    flex-shrink: 0;
-    animation: pulse 2s ease infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(0,229,160,0.35); }
-    50% { box-shadow: 0 0 0 10px rgba(0,229,160,0); }
-  }
-
-  .alert-content { flex: 1; min-width: 0; }
-
-  .alert-header {
-    font-size: 12px;
-    color: #00e5a0;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-    font-weight: 700;
-  }
-
-  .alert-name {
-    font-size: 26px;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 6px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .alert-msg {
-    font-size: 16px;
-    color: rgba(255,255,255,0.75);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .alert-amount {
-    text-align: center;
-    flex-shrink: 0;
-  }
-
-  .amount-value {
-    font-size: 30px;
-    font-weight: 800;
-    color: #00e5a0;
-    line-height: 1;
-  }
-
-  .amount-unit {
-    font-size: 13px;
-    color: rgba(0,229,160,0.7);
-    margin-top: 2px;
-  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:transparent; font-family:'Sarabun',sans-serif; overflow:hidden; width:800px; height:250px; display:flex; align-items:flex-end; justify-content:flex-start; padding:24px; }
+  .alert-box { display:none; align-items:center; gap:20px; background:linear-gradient(135deg,rgba(20,20,30,0.97),rgba(30,30,45,0.97)); border:1.5px solid rgba(0,229,160,0.5); border-radius:20px; padding:20px 28px; max-width:750px; width:100%; box-shadow:0 0 40px rgba(0,229,160,0.2),0 12px 40px rgba(0,0,0,0.6); animation:slideIn .5s cubic-bezier(.34,1.56,.64,1) both; }
+  .alert-box.show { display:flex; }
+  .alert-box.hide { animation:slideOut .4s ease forwards; }
+  @keyframes slideIn { from{opacity:0;transform:translateX(-50px) scale(.93)} to{opacity:1;transform:translateX(0) scale(1)} }
+  @keyframes slideOut { from{opacity:1;transform:translateX(0) scale(1)} to{opacity:0;transform:translateX(-50px) scale(.93)} }
+  .alert-icon { width:64px; height:64px; background:rgba(0,229,160,0.15); border:1.5px solid rgba(0,229,160,0.35); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; flex-shrink:0; animation:pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(0,229,160,0.35)} 50%{box-shadow:0 0 0 10px rgba(0,229,160,0)} }
+  .alert-content { flex:1; min-width:0; }
+  .alert-header { font-size:12px; color:#00e5a0; letter-spacing:1.5px; margin-bottom:6px; font-weight:700; }
+  .alert-name { font-size:26px; font-weight:700; color:#fff; margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .alert-msg { font-size:16px; color:rgba(255,255,255,0.75); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .alert-amount { text-align:center; flex-shrink:0; }
+  .amount-value { font-size:30px; font-weight:800; color:#00e5a0; line-height:1; }
+  .amount-unit { font-size:13px; color:rgba(0,229,160,0.7); margin-top:2px; }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-
 <div class="alert-box" id="alertBox">
   <div class="alert-icon">💜</div>
   <div class="alert-content">
     <div class="alert-header">✦ โดเนทใหม่!</div>
     <div class="alert-name" id="alertName">Anonymous</div>
-    <div class="alert-msg" id="alertMsg">ขอบคุณครับ!</div>
+    <div class="alert-msg" id="alertMsg"></div>
   </div>
   <div class="alert-amount">
     <div class="amount-value" id="alertAmount">0</div>
@@ -124,43 +38,69 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getDatabase, ref, onChildAdded } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+  import { getDatabase, ref, onChildAdded, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
   const firebaseConfig = {
-    databaseURL: "https://alert-2d2cf-default-rtdb.asia-southeast1.firebasedatabase.app"
+    apiKey: "AIzaSyD8iITHwEVdxfxQsXtRr8WuixhXfk1xpQw",
+    authDomain: "alert-2d2cf.firebaseapp.com",
+    databaseURL: "https://alert-2d2cf-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "alert-2d2cf",
+    storageBucket: "alert-2d2cf.firebasestorage.app",
+    messagingSenderId: "784358777742",
+    appId: "1:784358777742:web:dfbe756058f04c6a5fbadf"
   };
-
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
 
-  let isFirstLoad = true;
+  function playAlertSound() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [523, 659, 784, 1047].forEach((freq, i) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.type = 'sine';
+        const t = ctx.currentTime + i * 0.12;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.35, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+        osc.start(t); osc.stop(t + 0.25);
+      });
+    } catch (e) {}
+  }
+
   const queue = [];
   let isShowing = false;
 
-  setTimeout(() => { isFirstLoad = false; }, 3000);
-
-  onChildAdded(ref(db, 'donations'), (snapshot) => {
-    if (isFirstLoad) return;
-    const data = snapshot.val();
-    queue.push(data);
+  // รายการ Alert ถูกสร้างตอนแอดมินกดอนุมัติ และจะถูกลบทันทีหลังแสดง
+  onChildAdded(ref(db, 'alerts'), (snap) => {
+    const data = snap.val();
+    const key = snap.key;
+    // ถ้าค้างนานเกิน 3 นาที (เช่น OBS ปิดอยู่) ข้ามและลบทิ้ง
+    if (!data || Date.now() - (data.approvedAt || 0) > 180000) {
+      remove(ref(db, 'alerts/' + key)).catch(() => {});
+      return;
+    }
+    queue.push({ key, data });
     if (!isShowing) showNext();
   });
 
   function showNext() {
     if (queue.length === 0) { isShowing = false; return; }
     isShowing = true;
-    const data = queue.shift();
+    const { key, data } = queue.shift();
     const box = document.getElementById('alertBox');
     document.getElementById('alertName').textContent = data.name || 'Anonymous';
     document.getElementById('alertMsg').textContent = data.message || '';
-    document.getElementById('alertAmount').textContent = data.amount ? Number(data.amount).toLocaleString() : '0';
+    document.getElementById('alertAmount').textContent = Number(data.amount || 0).toLocaleString();
     box.classList.remove('hide');
     box.classList.add('show');
+    playAlertSound();
 
     setTimeout(() => {
       box.classList.add('hide');
       setTimeout(() => {
         box.classList.remove('show', 'hide');
+        remove(ref(db, 'alerts/' + key)).catch(() => {}); // ลบข้อมูลหลังแสดงเสร็จ
         setTimeout(showNext, 500);
       }, 400);
     }, 7000);

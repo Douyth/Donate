@@ -67,7 +67,18 @@
       });
     } catch (e) {}
   }
+  const TTS_ON = new URLSearchParams(location.search).get('tts') === '1';
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
 
+  function speak(data) {
+    if (!TTS_ON || !('speechSynthesis' in window)) return;
+    const text = `${data.name} โดเนท ${data.amount} บาท ${data.message}`;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'th-TH';
+    const th = speechSynthesis.getVoices().find(v => v.lang.startsWith('th'));
+    if (th) u.voice = th;
+    setTimeout(() => speechSynthesis.speak(u), 1500);
+  }
   const queue = [];
   let isShowing = false;
 
@@ -95,7 +106,7 @@
     box.classList.remove('hide');
     box.classList.add('show');
     playAlertSound();
-
+speak(data);
     setTimeout(() => {
       box.classList.add('hide');
       setTimeout(() => {

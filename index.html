@@ -7,195 +7,43 @@
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=Prompt:wght@700;800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #0e0e12;
-    --surface: #16161d;
-    --surface2: #1e1e28;
-    --border: rgba(255,255,255,0.08);
-    --border2: rgba(255,255,255,0.14);
-    --accent: #00e5a0;
-    --accent2: #00b87a;
-    --text: #f0f0f0;
-    --muted: #888;
-  }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Sarabun', sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 1rem;
-  }
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .card {
-    position: relative;
-    z-index: 1;
-    background: var(--surface);
-    border: 1px solid var(--border2);
-    border-radius: 20px;
-    padding: 2.5rem 2rem;
-    width: 100%;
-    max-width: 480px;
-    animation: fadeUp 0.5s ease both;
-  }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .header { text-align: center; margin-bottom: 2rem; }
-  .header .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(0,229,160,0.1);
-    border: 1px solid rgba(0,229,160,0.25);
-    border-radius: 999px;
-    padding: 6px 16px;
-    font-size: 13px;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    letter-spacing: 0.5px;
-  }
-  .header h1 { font-family: 'Prompt', sans-serif; font-size: 28px; font-weight: 800; line-height: 1.2; }
-  .header p { font-size: 14px; color: var(--muted); margin-top: 6px; }
-  .qr-wrap {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.5rem;
-    text-align: center;
-    margin-bottom: 1.25rem;
-  }
-  .acct-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-top: 12px;
-  }
-  .acct-label { font-size: 12px; color: var(--muted); }
-  .acct-value { font-size: 16px; font-weight: 600; letter-spacing: 0.5px; }
-  .copy-btn {
-    background: var(--surface2);
-    border: 1px solid var(--border2);
-    border-radius: 8px;
-    color: var(--text);
-    font-size: 12px;
-    padding: 6px 12px;
-    cursor: pointer;
-    font-family: 'Sarabun', sans-serif;
-    transition: background 0.2s;
-  }
-  .copy-btn:hover { background: rgba(255,255,255,0.08); }
-  .form-group { margin-bottom: 1rem; }
-  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-  label span { color: var(--accent); }
-  input[type="text"], input[type="number"], textarea {
-    width: 100%;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--text);
-    font-family: 'Sarabun', sans-serif;
-    font-size: 14px;
-    padding: 10px 14px;
-    outline: none;
-    transition: border-color 0.2s;
-    resize: none;
-  }
-  input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.6; }
-  input:focus, textarea:focus { border-color: var(--accent); }
-  .amount-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .amount-btn {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    font-size: 13px;
-    font-family: 'Sarabun', sans-serif;
-    padding: 8px 4px;
-    cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
-    text-align: center;
-  }
-  .amount-btn:hover { border-color: var(--accent); }
-  .amount-btn.active { border-color: var(--accent); background: rgba(0,229,160,0.07); color: var(--accent); font-weight: 600; }
-  .slip-drop {
-    width: 100%;
-    background: var(--surface2);
-    border: 1.5px dashed var(--border2);
-    border-radius: 10px;
-    padding: 24px 14px;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
-    position: relative;
-  }
-  .slip-drop:hover { border-color: var(--accent); background: rgba(0,229,160,0.04); }
-  .slip-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
-  .slip-drop .drop-icon { font-size: 28px; margin-bottom: 6px; }
-  .slip-drop p { font-size: 13px; color: var(--muted); }
-  .slip-drop .drop-hint { font-size: 11px; color: var(--muted); margin-top: 4px; opacity: 0.6; }
-  #slip-preview { display: none; margin-top: 10px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
-  #slip-preview img { width: 100%; display: block; max-height: 200px; object-fit: contain; background: #111; }
-  #slip-preview .preview-bar {
-    background: var(--surface2); padding: 8px 12px;
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 12px; color: var(--muted);
-  }
-  .remove-slip { background: none; border: none; color: #e24b4a; cursor: pointer; font-size: 12px; font-family: 'Sarabun', sans-serif; }
-  .submit-btn {
-    width: 100%;
-    background: var(--accent);
-    border: none;
-    border-radius: 12px;
-    color: #0a0a0a;
-    font-family: 'Prompt', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    padding: 14px;
-    cursor: pointer;
-    margin-top: 1.25rem;
-    transition: background 0.2s, transform 0.1s;
-  }
-  .submit-btn:hover { background: var(--accent2); }
-  .submit-btn:active { transform: scale(0.98); }
-  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .privacy-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 1rem; opacity: 0.7; }
-  #success { display: none; text-align: center; padding: 2rem 0; animation: fadeIn 0.4s ease; }
-  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
-  .success-circle {
-    width: 72px; height: 72px;
-    background: rgba(0,229,160,0.15);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 32px;
-    margin: 0 auto 1rem;
-    border: 1px solid rgba(0,229,160,0.3);
-  }
-  #success h2 { font-family: 'Prompt', sans-serif; font-size: 22px; margin-bottom: 8px; }
-  #success p { font-size: 14px; color: var(--muted); }
-  .divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+  :root { --bg:#0e0e12; --surface:#16161d; --surface2:#1e1e28; --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14); --accent:#00e5a0; --accent2:#00b87a; --text:#f0f0f0; --muted:#888; }
+  body { background:var(--bg); color:var(--text); font-family:'Sarabun',sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:2rem 1rem; }
+  body::before { content:''; position:fixed; inset:0; background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px); background-size:40px 40px; pointer-events:none; z-index:0; }
+  .card { position:relative; z-index:1; background:var(--surface); border:1px solid var(--border2); border-radius:20px; padding:2.5rem 2rem; width:100%; max-width:480px; animation:fadeUp .5s ease both; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .header { text-align:center; margin-bottom:2rem; }
+  .logo { display:inline-flex; align-items:center; gap:8px; background:rgba(0,229,160,0.1); border:1px solid rgba(0,229,160,0.25); border-radius:999px; padding:6px 16px; font-size:13px; color:var(--accent); margin-bottom:1rem; }
+  .header h1 { font-family:'Prompt',sans-serif; font-size:28px; font-weight:800; line-height:1.2; }
+  .header p { font-size:14px; color:var(--muted); margin-top:6px; }
+  .step-title { font-size:13px; font-weight:600; color:var(--accent); margin-bottom:8px; }
+  .qr-wrap { background:var(--surface2); border:1px solid var(--border); border-radius:14px; padding:1.5rem; text-align:center; margin-bottom:1.25rem; }
+  .acct-row { display:flex; align-items:center; justify-content:space-between; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-top:12px; text-align:left; }
+  .acct-label { font-size:12px; color:var(--muted); }
+  .acct-value { font-size:16px; font-weight:600; letter-spacing:.5px; }
+  .copy-btn { background:var(--surface2); border:1px solid var(--border2); border-radius:8px; color:var(--text); font-size:12px; padding:6px 12px; cursor:pointer; font-family:'Sarabun',sans-serif; }
+  .copy-btn:hover { background:rgba(255,255,255,0.08); }
+  .form-group { margin-bottom:1rem; }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+  label span { color:var(--accent); }
+  input[type="text"], input[type="number"], textarea { width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:10px; color:var(--text); font-family:'Sarabun',sans-serif; font-size:14px; padding:10px 14px; outline:none; transition:border-color .2s; resize:none; }
+  input::placeholder, textarea::placeholder { color:var(--muted); opacity:.6; }
+  input:focus, textarea:focus { border-color:var(--accent); }
+  .amount-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:8px; }
+  .amount-btn { background:var(--surface2); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:13px; font-family:'Sarabun',sans-serif; padding:8px 4px; cursor:pointer; transition:border-color .2s; }
+  .amount-btn:hover { border-color:var(--accent); }
+  .amount-btn.active { border-color:var(--accent); background:rgba(0,229,160,0.07); color:var(--accent); font-weight:600; }
+  .submit-btn { width:100%; background:var(--accent); border:none; border-radius:12px; color:#0a0a0a; font-family:'Prompt',sans-serif; font-size:16px; font-weight:700; padding:14px; cursor:pointer; margin-top:1.25rem; transition:background .2s, transform .1s; }
+  .submit-btn:hover { background:var(--accent2); }
+  .submit-btn:active { transform:scale(.98); }
+  .submit-btn:disabled { opacity:.5; cursor:not-allowed; }
+  .privacy-note { text-align:center; font-size:11px; color:var(--muted); margin-top:1rem; opacity:.8; line-height:1.6; }
+  #success { display:none; text-align:center; padding:2rem 0; animation:fadeIn .4s ease; }
+  .success-circle { width:72px; height:72px; background:rgba(0,229,160,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px; margin:0 auto 1rem; border:1px solid rgba(0,229,160,0.3); }
+  #success h2 { font-family:'Prompt',sans-serif; font-size:22px; margin-bottom:8px; }
+  #success p { font-size:14px; color:var(--muted); line-height:1.6; }
+  .divider { border:none; border-top:1px solid var(--border); margin:1.25rem 0; }
 </style>
 </head>
 <body>
@@ -207,69 +55,53 @@
       <p>ขอบคุณทุกการสนับสนุนจากใจครับ 🙏</p>
     </div>
 
-    <!-- พร้อมเพย์อย่างเดียว -->
+    <div class="step-title">① โอนเงินผ่านพร้อมเพย์</div>
     <div class="qr-wrap">
-      <img src="qr2.png" style="width:250px;height:250px;object-fit:contain;border-radius:12px;">
-      <div style="font-size:12px; color:var(--muted); margin-top:8px;">สแกนหรือโอนผ่านเบอร์โทร</div>
+      <img src="qr2.png" alt="QR พร้อมเพย์" style="width:250px;height:250px;object-fit:contain;border-radius:12px;">
+      <div style="font-size:12px;color:var(--muted);margin-top:8px;">สแกนหรือโอนผ่านเบอร์โทร</div>
       <div class="acct-row">
         <div>
           <div class="acct-label">เบอร์พร้อมเพย์</div>
-          <div class="acct-value" id="pp-number">096-5086542</div>
+          <div class="acct-value" id="pp-number">097-3312753</div>
         </div>
-        <button class="copy-btn" onclick="copyText('pp-number', this)">คัดลอก</button>
+        <button class="copy-btn" id="copy-btn">คัดลอก</button>
       </div>
     </div>
 
     <hr class="divider">
 
-    <!-- ยอดโดเนท -->
+    <div class="step-title">② กรอกข้อมูลให้ขึ้น Alert (หลังโอนแล้ว)</div>
+
     <div class="form-group">
       <label>ยอดที่โอน (บาท) <span>*</span></label>
-      <div class="amount-grid">
-        <button class="amount-btn" onclick="selectAmount(20, this)">20</button>
-        <button class="amount-btn" onclick="selectAmount(50, this)">50</button>
-        <button class="amount-btn" onclick="selectAmount(100, this)">100</button>
-        <button class="amount-btn" onclick="selectAmount(200, this)">200</button>
+      <div class="amount-grid" id="amount-grid">
+        <button class="amount-btn" data-v="20">20</button>
+        <button class="amount-btn" data-v="50">50</button>
+        <button class="amount-btn" data-v="100">100</button>
+        <button class="amount-btn" data-v="200">200</button>
       </div>
-      <input type="number" id="donor-amount" placeholder="หรือพิมพ์จำนวนเอง..." min="1" oninput="clearAmountBtn()">
+      <input type="number" id="donor-amount" placeholder="หรือพิมพ์จำนวนเอง..." min="1" max="100000">
     </div>
 
     <div class="form-group">
       <label>ชื่อของคุณ <span>(ถ้าไม่ใส่จะแสดงเป็น Anonymous)</span></label>
-      <input type="text" id="donor-name" placeholder="ชื่อที่อยากให้สตรีมเมอร์เรียก">
+      <input type="text" id="donor-name" maxlength="30" placeholder="ชื่อที่อยากให้สตรีมเมอร์เรียก">
     </div>
 
     <div class="form-group">
       <label>ข้อความถึงสตรีมเมอร์ <span>*</span></label>
-      <textarea id="donor-msg" rows="3" placeholder="พิมพ์ข้อความที่อยากฝากไว้ที่นี่..."></textarea>
+      <textarea id="donor-msg" rows="3" maxlength="200" placeholder="พิมพ์ข้อความที่อยากฝากไว้ที่นี่..."></textarea>
     </div>
 
-    <div class="form-group">
-      <label>แนบสลิปการโอน <span>*</span></label>
-      <div class="slip-drop" id="slip-drop">
-        <input type="file" accept="image/*" id="slip-input" onchange="previewSlip(this)">
-        <div class="drop-icon">🧾</div>
-        <p>กดเพื่ออัปโหลดสลิป</p>
-        <div class="drop-hint">รองรับ JPG, PNG — ไม่เก็บข้อมูลส่วนตัว</div>
-      </div>
-      <div id="slip-preview">
-        <img id="slip-img" src="" alt="slip preview">
-        <div class="preview-bar">
-          <span id="slip-name">slip.jpg</span>
-          <button class="remove-slip" onclick="removeSlip()">✕ ลบสลิป</button>
-        </div>
-      </div>
-    </div>
-
-    <button class="submit-btn" id="submit-btn" onclick="submitDonate()">ส่งโดเนท 💜</button>
-    <p class="privacy-note">🔒 เราไม่บันทึกข้อมูลส่วนตัวของผู้โดเนท</p>
+    <button class="submit-btn" id="submit-btn">ส่งโดเนท 💜</button>
+    <p class="privacy-note">🔒 ไม่ขอและไม่เก็บข้อมูลส่วนตัว (ไม่ต้องแนบสลิป)<br>ชื่อ ข้อความ และยอด จะถูกลบทิ้งหลังสตรีมเมอร์ตรวจสอบหรือหลัง Alert แสดงเสร็จ</p>
   </div>
 
   <div id="success">
     <div class="success-circle">💜</div>
     <h2>ขอบคุณมากครับ!</h2>
-    <p id="success-msg">ส่งข้อความเรียบร้อยแล้ว รอดู Alert ในสตรีมได้เลย! 🎉</p>
-    <p style="margin-top:1.5rem; font-size:13px; color:var(--muted);">หน้านี้จะรีเซ็ตใน <span id="countdown">5</span> วินาที</p>
+    <p id="success-msg"></p>
+    <p style="margin-top:1.5rem;font-size:13px;">หน้านี้จะรีเซ็ตใน <span id="countdown">8</span> วินาที</p>
   </div>
 </div>
 
@@ -278,93 +110,68 @@
   import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
   const firebaseConfig = {
-    databaseURL: "https://alert-2d2cf-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    apiKey: "AIzaSyD8iITHwEVdxfxQsXtRr8WuixhXfk1xpQw",
+    authDomain: "alert-2d2cf.firebaseapp.com",
+    databaseURL: "https://alert-2d2cf-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "alert-2d2cf",
+    storageBucket: "alert-2d2cf.firebasestorage.app",
+    messagingSenderId: "784358777742",
+    appId: "1:784358777742:web:dfbe756058f04c6a5fbadf"
   };
-
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
 
-  window.copyText = function(id, btn) {
-    const txt = document.getElementById(id).textContent;
-    navigator.clipboard.writeText(txt).catch(() => {});
-    const orig = btn.textContent;
-    btn.textContent = '✓ คัดลอก';
-    setTimeout(() => btn.textContent = orig, 1500);
-  };
+  const $ = id => document.getElementById(id);
+  const amountInput = $('donor-amount');
 
-  window.selectAmount = function(val, btn) {
+  $('copy-btn').addEventListener('click', e => {
+    navigator.clipboard.writeText($('pp-number').textContent).catch(() => {});
+    const b = e.currentTarget; b.textContent = '✓ คัดลอกแล้ว';
+    setTimeout(() => b.textContent = 'คัดลอก', 1500);
+  });
+
+  document.querySelectorAll('.amount-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      amountInput.value = btn.dataset.v;
+    });
+  });
+  amountInput.addEventListener('input', () => {
     document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('donor-amount').value = val;
-  };
+  });
 
-  window.clearAmountBtn = function() {
-    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
-  };
+  function flag(el) { el.style.borderColor = '#e24b4a'; el.focus(); setTimeout(() => el.style.borderColor = '', 1500); }
 
-  window.previewSlip = function(input) {
-    const file = input.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      document.getElementById('slip-img').src = e.target.result;
-      document.getElementById('slip-name').textContent = file.name;
-      document.getElementById('slip-preview').style.display = 'block';
-      document.getElementById('slip-drop').style.display = 'none';
-    };
-    reader.readAsDataURL(file);
-  };
+  $('submit-btn').addEventListener('click', async () => {
+    const amount = Number(amountInput.value);
+    const msg = $('donor-msg').value.trim();
+    const name = $('donor-name').value.trim() || 'Anonymous';
+    if (!amount || amount < 1 || amount > 100000) return flag(amountInput);
+    if (!msg) return flag($('donor-msg'));
 
-  window.removeSlip = function() {
-    document.getElementById('slip-input').value = '';
-    document.getElementById('slip-preview').style.display = 'none';
-    document.getElementById('slip-drop').style.display = 'block';
-  };
-
-  window.submitDonate = async function() {
-    const msg = document.getElementById('donor-msg').value.trim();
-    const amount = document.getElementById('donor-amount').value;
-    if (!amount || amount < 1) {
-      document.getElementById('donor-amount').style.borderColor = '#e24b4a';
-      setTimeout(() => document.getElementById('donor-amount').style.borderColor = '', 1500);
-      return;
-    }
-    if (!msg) {
-      document.getElementById('donor-msg').focus();
-      document.getElementById('donor-msg').style.borderColor = '#e24b4a';
-      setTimeout(() => document.getElementById('donor-msg').style.borderColor = '', 1500);
-      return;
-    }
-    const name = document.getElementById('donor-name').value.trim() || 'Anonymous';
-    const btn = document.getElementById('submit-btn');
-    btn.disabled = true;
-    btn.textContent = 'กำลังส่ง...';
-
+    const btn = $('submit-btn');
+    btn.disabled = true; btn.textContent = 'กำลังส่ง...';
     try {
-      await push(ref(db, 'donations'), {
-        name: name,
-        message: msg,
-        amount: Number(amount),
+      await push(ref(db, 'pending'), {
+        name: name.slice(0, 30),
+        message: msg.slice(0, 200),
+        amount: amount,
         timestamp: Date.now()
       });
-      document.getElementById('main-form').style.display = 'none';
-      document.getElementById('success').style.display = 'block';
-      document.getElementById('success-msg').innerHTML =
-        `<strong>${name}</strong> โดเนท <strong style="color:#00e5a0;">${Number(amount).toLocaleString()} บาท</strong> เรียบร้อยแล้ว<br>รอดู Alert ในสตรีมได้เลย! 🎉`;
-      let s = 5;
+      $('main-form').style.display = 'none';
+      $('success').style.display = 'block';
+      $('success-msg').textContent = `${name} ส่งโดเนท ${amount.toLocaleString()} บาท แล้ว สตรีมเมอร์จะตรวจยอดโอน แล้ว Alert จะขึ้นในสตรีมครับ 🎉`;
+      let s = 8;
       const t = setInterval(() => {
-        s--;
-        document.getElementById('countdown').textContent = s;
-        if (s <= 0) {
-          clearInterval(t);
-          location.reload();
-        }
+        s--; $('countdown').textContent = s;
+        if (s <= 0) { clearInterval(t); location.reload(); }
       }, 1000);
     } catch (e) {
       btn.disabled = false; btn.textContent = 'ส่งโดเนท 💜';
       alert('เกิดข้อผิดพลาด กรุณาลองใหม่');
     }
-  };
+  });
 </script>
 </body>
 </html>

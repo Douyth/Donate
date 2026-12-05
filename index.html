@@ -361,13 +361,9 @@
         }
       }, 1000);
     } catch (e) {
-  console.error("Firebase Error:", e);
-
-  btn.disabled = false;
-  btn.textContent = 'ส่งโดเนท 💜';
-
-  alert('เกิดข้อผิดพลาด: ' + e.message);
-}
+      btn.disabled = false; btn.textContent = 'ส่งโดเนท 💜';
+      alert('เกิดข้อผิดพลาด กรุณาลองใหม่');
+    }
   };
 </script>
 </body>
